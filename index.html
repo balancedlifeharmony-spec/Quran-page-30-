@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سورة البقرة - آيات ١٩١-١٩٦ | Surah Al-Baqarah - Verses 191-196</title>
+    <link rel="icon" type="image/jpeg" href="https://i.imgur.com/PyuoJ6E.jpeg">
+    <link rel="apple-touch-icon" href="https://i.imgur.com/PyuoJ6E.jpeg">
+    <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&family=Lato:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            line-height: 1.8;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+            padding-top: 0;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .navigation {
+            text-align: center;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .nav-link {
+            background: linear-gradient(45deg, #8b4513, #a0522d);
+            color: white;
+            text-decoration: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            display: inline-block;
+            min-width: 120px;
+            text-align: center;
+        }
+
+        .nav-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .audio-player-section {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .audio-player-section h3 {
+            color: #8b4513;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .audio-player-section p {
+            color: #666;
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+
+        .audio-controls {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            align-items: center;
+        }
+
+        audio {
+            width: 100%;
+            max-width: 600px;
+            border-radius: 25px;
+            outline: none;
+            height: 54px;
+        }
+
+        audio::-webkit-media-controls-panel {
+            background: linear-gradient(45deg, #8b4513, #a0522d);
+        }
+
+        audio:focus {
+            outline: 2px solid #8b4513;
+            outline-offset: 2px;
+        }
+
+        .reciter-info {
+            font-family: 'Amiri', serif;
+            color: #8b4513;
+            font-size: 1.1rem;
+            margin-top: 10px;
+        }
+
+        .verse-selector {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+            margin-top: 15px;
+            width: 100%;
+        }
+
+        .verse-btn {
+            background: linear-gradient(45deg, #8b4513, #a0522d);
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            min-width: 80px;
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .verse-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(139, 69, 19, 0.3);
+        }
+
+        .verse-btn.active {
+            background: linear-gradient(45deg, #a0522d, #8b4513);
+            box-shadow: 0 0 15px rgba(139, 69, 19, 0.5);
+        }
+
+        .header h1 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .arabic-title {
+            font-family: 'Amiri', serif;
+            font-size: 2rem;
+            color: #8b4513;
+            margin-bottom: 10px;
+            direction: rtl;
+        }
+
+        .page-info {
+            font-size: 0.9rem;
+            color: #666;
+            margin-top: 10px;
+        }
+
+        .verses-container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+            overflow-x: hidden;
+        }
+
+        .verse {
+            margin-bottom: 40px;
+            padding: 25px;
+            background: linear-gradient(to right, #f8f9fa, #ffffff);
+            border-left: 5px solid #8b4513;
+            border-radius: 10px;
+            transition: transform 0.3s ease;
+            overflow-wrap: break-word;
+            word-wrap: break-word;
+        }
+
+        .verse:hover {
+            transform: translateX(5px);
+        }
+
+        .verse-number {
+            display: inline-block;
+            background: linear-gradient(45deg, #8b4513, #a0522d);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+
+        .arabic-text {
+            font-family: 'Amiri Quran', 'Amiri', serif;
+            font-size: 2rem;
+            line-height: 2.8;
+            text-align: right;
+            direction: rtl;
+            color: #1a472a;
+            margin: 20px 0;
+            padding: 25px;
+            background: #f8fdf9;
+            border-radius: 8px;
+            border: 2px solid #8b4513;
+            overflow-wrap: break-word;
+            word-wrap: break-word;
+            hyphens: none;
+        }
+
+        .english-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #555;
+            margin-top: 15px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            overflow-wrap: break-word;
+            word-wrap: break-word;
+        }
+
+        .reflection-section {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+            overflow-x: hidden;
+        }
+
+        .reflection-section h2 {
+            color: #8b4513;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            text-align: center;
+        }
+
+        .reflection-point {
+            margin-bottom: 30px;
+            padding: 25px;
+            background: linear-gradient(to right, #fff, #f8f9fa);
+            border-left: 4px solid #a0522d;
+            border-radius: 8px;
+            overflow-wrap: break-word;
+            word-wrap: break-word;
+        }
+
+        .reflection-point h3 {
+            color: #8b4513;
+            margin-bottom: 15px;
+        }
+
+        .reflection-arabic {
+            font-family: 'Amiri', serif;
+            font-size: 1.3rem;
+            line-height: 2.2;
+            text-align: right;
+            direction: rtl;
+            color: #2c3e50;
+            padding: 15px;
+            background: #f8fdf9;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            overflow-wrap: break-word;
+            word-wrap: break-word;
+            hyphens: none;
+        }
+
+        .reflection-english {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: #555;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 6px;
+            overflow-wrap: break-word;
+            word-wrap: break-word;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://i.imgur.com/PyuoJ6E.jpeg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            opacity: 0.35;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .footer-text {
+            color: #333;
+            font-style: italic;
+            margin: 10px 0;
+            position: relative;
+            z-index: 1;
+            font-weight: 500;
+            text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8);
+        }
+
+        .signature {
+            text-align: center;
+            padding: 40px 20px;
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .signature::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://i.imgur.com/PyuoJ6E.jpeg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            opacity: 0.30;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .signature-header {
+            color: #444;
+            font-size: 0.95rem;
+            margin-bottom: 25px;
+            font-weight: 600;
+            position: relative;
+            z-index: 1;
+            text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8);
+        }
+
+        .signature-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .signature-profile {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            border: 4px solid #667eea;
+            object-fit: cover;
+            position: relative;
+            z-index: 1;
+        }
+
+        .signature-info {
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .signature-name {
+            color: #1a1a1a;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            position: relative;
+            z-index: 1;
+            text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8);
+        }
+
+        .signature-company {
+            color: #5568d3;
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+            text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8);
+        }
+
+        .signature-description {
+            color: #444;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            max-width: 600px;
+            margin: 0 auto 20px;
+            position: relative;
+            z-index: 1;
+            font-weight: 500;
+            text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8);
+        }
+
+        .signature-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 1;
+        }
+
+        .signature-btn {
+            padding: 10px 24px;
+            border: 2px solid #5568d3;
+            border-radius: 8px;
+            color: #5568d3;
+            background: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            display: inline-block;
+            position: relative;
+            z-index: 1;
+        }
+
+        .signature-btn:hover {
+            background: #5568d3;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(85, 104, 211, 0.4);
+        }
+
+        .signature-copyright {
+            color: #666;
+            font-size: 0.85rem;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #e0e0e0;
+            position: relative;
+            z-index: 1;
+            font-weight: 500;
+            text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+
+            .header {
+                padding: 20px 15px;
+                margin-bottom: 20px;
+            }
+
+            .arabic-title {
+                font-size: 1.5rem;
+            }
+
+            .header h1 {
+                font-size: 1.3rem;
+            }
+
+            .page-info {
+                font-size: 0.85rem;
+            }
+
+            .audio-player-section {
+                padding: 15px;
+                margin-bottom: 20px;
+            }
+
+            .audio-player-section h3 {
+                font-size: 1.1rem;
+            }
+
+            .audio-player-section p {
+                font-size: 0.85rem;
+            }
+
+            audio {
+                max-width: 100%;
+            }
+
+            .verse-selector {
+                gap: 6px;
+            }
+
+            .verse-btn {
+                padding: 10px 14px;
+                font-size: 0.85rem;
+                flex: 0 0 calc(33.333% - 6px);
+                text-align: center;
+            }
+
+            .reciter-info {
+                font-size: 1rem;
+            }
+
+            .verses-container {
+                padding: 20px 15px;
+                margin-bottom: 20px;
+            }
+
+            .verse {
+                padding: 15px;
+                margin-bottom: 25px;
+            }
+
+            .verse-number {
+                font-size: 0.85rem;
+                padding: 4px 12px;
+            }
+
+            .arabic-text {
+                font-size: 1.5rem;
+                line-height: 2.4;
+                padding: 15px;
+            }
+
+            .english-text {
+                font-size: 0.95rem;
+                padding: 12px;
+            }
+
+            .reflection-section {
+                padding: 20px 15px;
+                margin-bottom: 20px;
+            }
+
+            .reflection-section h2 {
+                font-size: 1.4rem;
+            }
+
+            .reflection-point {
+                padding: 15px;
+                margin-bottom: 20px;
+            }
+
+            .reflection-point h3 {
+                font-size: 1rem;
+            }
+
+            .reflection-arabic {
+                font-size: 1.1rem;
+                line-height: 2;
+                padding: 12px;
+            }
+
+            .reflection-english {
+                font-size: 0.95rem;
+                padding: 12px;
+            }
+
+            .footer {
+                padding: 20px 15px;
+            }
+
+            .footer-text {
+                font-size: 0.9rem;
+            }
+
+            .nav-link {
+                padding: 8px 15px;
+                font-size: 0.85rem;
+                margin: 0 5px;
+            }
+
+            .navigation {
+                margin-bottom: 15px;
+            }
+
+            .signature {
+                padding: 15px;
+            }
+
+            .signature-header {
+                font-size: 0.9rem;
+                margin-bottom: 20px;
+            }
+
+            .signature-profile {
+                width: 80px;
+                height: 80px;
+            }
+
+            .signature-name {
+                font-size: 1.3rem;
+            }
+
+            .signature-company {
+                font-size: 0.9rem;
+            }
+
+            .signature-description {
+                font-size: 0.85rem;
+            }
+
+            .signature-btn {
+                padding: 8px 20px;
+                font-size: 0.85rem;
+            }
+
+            .signature-copyright {
+                font-size: 0.8rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .arabic-title {
+                font-size: 1.3rem;
+            }
+
+            .header h1 {
+                font-size: 1.1rem;
+            }
+
+            .verse-btn {
+                flex: 0 0 calc(50% - 6px);
+                padding: 12px 10px;
+                font-size: 0.8rem;
+            }
+
+            .arabic-text {
+                font-size: 1.3rem;
+                line-height: 2.2;
+                padding: 12px;
+            }
+
+            .english-text {
+                font-size: 0.9rem;
+            }
+
+            .reflection-arabic {
+                font-size: 1rem;
+                line-height: 1.9;
+            }
+
+            .reflection-english {
+                font-size: 0.9rem;
+            }
+
+            .nav-link {
+                display: block;
+                margin: 5px auto;
+                max-width: 200px;
+            }
+
+            .signature-profile {
+                width: 70px;
+                height: 70px;
+            }
+
+            .signature-name {
+                font-size: 1.2rem;
+            }
+
+            .signature-description {
+                font-size: 0.8rem;
+            }
+
+            .signature-buttons {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .signature-btn {
+                width: 100%;
+                max-width: 200px;
+            }
+        }
+
+        @media print {
+            body {
+                background: white;
+            }
+            .navigation {
+                display: none;
+            }
+            .audio-player-section {
+                display: none;
+            }
+            .footer::before,
+            .signature::before {
+                display: none;
+            }
+        }
+    </style>
+    <script>
+        let currentVerse = 191;
+        
+        function playVerse(verseNumber) {
+            currentVerse = verseNumber;
+            const audio = document.getElementById('quranAudio');
+            const source = document.getElementById('audioSource');
+            
+            // Format verse number to 3 digits
+            const formattedVerse = String(verseNumber).padStart(3, '0');
+            
+            // Update audio source
+            source.src = `https://everyayah.com/data/Abdul_Basit_Murattal_192kbps/002${formattedVerse}.mp3`;
+            
+            // Load and play
+            audio.load();
+            audio.play();
+            
+            // Update button styles
+            document.querySelectorAll('.verse-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+        }
+        
+        // Auto-play next verse when current one ends
+        document.addEventListener('DOMContentLoaded', function() {
+            const audio = document.getElementById('quranAudio');
+            
+            audio.addEventListener('ended', function() {
+                if (currentVerse < 196) {
+                    const nextBtn = document.querySelector(`[onclick="playVerse(${currentVerse + 1})"]`);
+                    if (nextBtn) {
+                        nextBtn.click();
+                    }
+                }
+            });
+        });
+    </script>
+</head>
+<body>
+    <div class="container">
+        <div class="navigation">
+            <a href="#" class="nav-link">← Previous Page</a>
+            <a href="#" class="nav-link">Next Page →</a>
+        </div>
+
+        <div class="header">
+            <div class="arabic-title">سورة البقرة</div>
+            <h1>Surah Al-Baqarah (The Cow)</h1>
+            <div class="page-info">Page 30 | Verses 191-196</div>
+        </div>
+
+        <div class="audio-player-section">
+            <h3>🎧 استماع للآيات | Listen to the Verses</h3>
+            <p>القارئ: عبد الباسط عبد الصمد | Reciter: Abdul Basit Abdus Samad</p>
+            
+            <div class="audio-controls">
+                <audio id="quranAudio" controls>
+                    <source id="audioSource" src="https://everyayah.com/data/Abdul_Basit_Murattal_192kbps/002191.mp3" type="audio/mpeg">
+                    Your browser does not support the audio element.
+                </audio>
+                
+                <div class="verse-selector">
+                    <button class="verse-btn active" onclick="playVerse(191)">Verse 191</button>
+                    <button class="verse-btn" onclick="playVerse(192)">Verse 192</button>
+                    <button class="verse-btn" onclick="playVerse(193)">Verse 193</button>
+                    <button class="verse-btn" onclick="playVerse(194)">Verse 194</button>
+                    <button class="verse-btn" onclick="playVerse(195)">Verse 195</button>
+                    <button class="verse-btn" onclick="playVerse(196)">Verse 196</button>
+                </div>
+                
+                <div class="reciter-info">
+                    بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+                </div>
+            </div>
+        </div>
+
+        <div class="verses-container">
+            <div class="verse">
+                <span class="verse-number">Verse 191</span>
+                <div class="arabic-text">
+                    وَٱقْتُلُوهُمْ حَيْثُ ثَقِفْتُمُوهُمْ وَأَخْرِجُوهُم مِّنْ حَيْثُ أَخْرَجُوكُمْ ۚ وَٱلْفِتْنَةُ أَشَدُّ مِنَ ٱلْقَتْلِ ۚ وَلَا تُقَٰتِلُوهُمْ عِندَ ٱلْمَسْجِدِ ٱلْحَرَامِ حَتَّىٰ يُقَٰتِلُوكُمْ فِيهِ ۖ فَإِن قَٰتَلُوكُمْ فَٱقْتُلُوهُمْ ۗ كَذَٰلِكَ جَزَآءُ ٱلْكَٰفِرِينَ
+                </div>
+                <div class="english-text">
+                    And kill them wherever you overtake them and expel them from wherever they have expelled you, and fitnah is worse than killing. And do not fight them at al-Masjid al-Haram until they fight you there. But if they fight you, then kill them. Such is the recompense of the disbelievers.
+                </div>
+            </div>
+
+            <div class="verse">
+                <span class="verse-number">Verse 192</span>
+                <div class="arabic-text">
+                    فَإِنِ ٱنتَهَوْا۟ فَإِنَّ ٱللَّهَ غَفُورٌۭ رَّحِيمٌۭ
+                </div>
+                <div class="english-text">
+                    And if they cease, then indeed, Allah is Forgiving and Merciful.
+                </div>
+            </div>
+
+            <div class="verse">
+                <span class="verse-number">Verse 193</span>
+                <div class="arabic-text">
+                    وَقَٰتِلُوهُمْ حَتَّىٰ لَا تَكُونَ فِتْنَةٌۭ وَيَكُونَ ٱلدِّينُ لِلَّهِ ۖ فَإِنِ ٱنتَهَوْا۟ فَلَا عُدْوَٰنَ إِلَّا عَلَى ٱلظَّٰلِمِينَ
+                </div>
+                <div class="english-text">
+                    Fight them until there is no [more] fitnah and [until] worship is [acknowledged to be] for Allah. But if they cease, then there is to be no aggression except against the oppressors.
+                </div>
+            </div>
+
+            <div class="verse">
+                <span class="verse-number">Verse 194</span>
+                <div class="arabic-text">
+                    ٱلشَّهْرُ ٱلْحَرَامُ بِٱلشَّهْرِ ٱلْحَرَامِ وَٱلْحُرُمَٰتُ قِصَاصٌۭ ۚ فَمَنِ ٱعْتَدَىٰ عَلَيْكُمْ فَٱعْتَدُوا۟ عَلَيْهِ بِمِثْلِ مَا ٱعْتَدَىٰ عَلَيْكُمْ ۚ وَٱتَّقُوا۟ ٱللَّهَ وَٱعْلَمُوٓا۟ أَنَّ ٱللَّهَ مَعَ ٱلْمُتَّقِينَ
+                </div>
+                <div class="english-text">
+                    [Fighting in] the sacred month is for [aggression committed in] the sacred month, and for [all] violations is legal retribution. So whoever has assaulted you, then assault him in the same way that he has assaulted you. And fear Allah and know that Allah is with those who fear Him.
+                </div>
+            </div>
+
+            <div class="verse">
+                <span class="verse-number">Verse 195</span>
+                <div class="arabic-text">
+                    وَأَنفِقُوا۟ فِى سَبِيلِ ٱللَّهِ وَلَا تُلْقُوا۟ بِأَيْدِيكُمْ إِلَى ٱلتَّهْلُكَةِ ۛ وَأَحْسِنُوٓا۟ ۛ إِنَّ ٱللَّهَ يُحِبُّ ٱلْمُحْسِنِينَ
+                </div>
+                <div class="english-text">
+                    And spend in the way of Allah and do not throw [yourselves] with your [own] hands into destruction [by refraining]. And do good; indeed, Allah loves the doers of good.
+                </div>
+            </div>
+
+            <div class="verse">
+                <span class="verse-number">Verse 196</span>
+                <div class="arabic-text">
+                    وَأَتِمُّوا۟ ٱلْحَجَّ وَٱلْعُمْرَةَ لِلَّهِ ۚ فَإِنْ أُحْصِرْتُمْ فَمَا ٱسْتَيْسَرَ مِنَ ٱلْهَدْىِ ۖ وَلَا تَحْلِقُوا۟ رُءُوسَكُمْ حَتَّىٰ يَبْلُغَ ٱلْهَدْىُ مَحِلَّهُۥ ۚ فَمَن كَانَ مِنكُم مَّرِيضًا أَوْ بِهِۦٓ أَذًۭى مِّن رَّأْسِهِۦ فَفِدْيَةٌۭ مِّن صِيَامٍ أَوْ صَدَقَةٍ أَوْ نُسُكٍۢ ۚ فَإِذَآ أَمِنتُمْ فَمَن تَمَتَّعَ بِٱلْعُمْرَةِ إِلَى ٱلْحَجِّ فَمَا ٱسْتَيْسَرَ مِنَ ٱلْهَدْىِ ۚ فَمَن لَّمْ يَجِدْ فَصِيَامُ ثَلَٰثَةِ أَيَّامٍۢ فِى ٱلْحَجِّ وَسَبْعَةٍ إِذَا رَجَعْتُمْ ۗ تِلْكَ عَشَرَةٌۭ كَامِلَةٌۭ ۗ ذَٰلِكَ لِمَن لَّمْ يَكُنْ أَهْلُهُۥ حَاضِرِى ٱلْمَسْجِدِ ٱلْحَرَامِ ۚ وَٱتَّقُوا۟ ٱللَّهَ وَٱعْلَمُوٓا۟ أَنَّ ٱللَّهَ شَدِيدُ ٱلْعِقَابِ
+                </div>
+                <div class="english-text">
+                    And complete the Hajj and 'umrah for Allah. But if you are prevented, then [offer] what can be obtained with ease of sacrificial animals. And do not shave your heads until the sacrificial animal has reached its place of slaughter. And whoever among you is ill or has an ailment of the head [making shaving necessary must offer] a ransom of fasting [three days] or charity or sacrifice. And when you are secure, then whoever performs 'umrah [during the Hajj months] followed by Hajj [offers] what can be obtained with ease of sacrificial animals. And whoever cannot find [or afford such an animal] - then a fast of three days during Hajj and of seven when you have returned [home]. Those are ten complete [days]. This is for those whose family is not in the area of al-Masjid al-Haram. And fear Allah and know that Allah is severe in penalty.
+                </div>
+            </div>
+        </div>
+
+        <div class="reflection-section">
+            <h2>💭 تأملات يومية | Daily Reflections</h2>
+            
+            <div class="reflection-point">
+                <h3>⚔️ قتال دفاعي | Defensive Fighting</h3>
+                <div class="reflection-arabic">
+                    واقتلوهم حيث ثقفتموهم وأخرجوهم من حيث أخرجوكم! القتال دفاعي - ضد من أخرجكم من دياركم. والفتنة أشد من القتل - الفتنة (الاضطهاد والإجبار على ترك الدين) أشد من القتل! ولا تقاتلوهم عند المسجد الحرام حتى يقاتلوكم فيه - حرمة المسجد الحرام عظيمة، لا تبدأوا القتال فيه. فإن قاتلوكم فاقتلوهم - إن بدأوا بالقتال فدافعوا عن أنفسكم. كذلك جزاء الكافرين - هذا جزاء المعتدين. الإسلام دين السلام، لكنه لا يسمح بالاستضعاف. القتال فقط للدفاع عن النفس والدين والديار.
+                </div>
+                <div class="reflection-english">
+                    "Kill them wherever you overtake them and expel them from wherever they expelled you!" Fighting is defensive - against those who expelled you from your homes. "Fitnah is worse than killing" - fitnah (persecution and forcing to leave religion) is worse than killing! "Don't fight them at al-Masjid al-Haram until they fight you there" - sanctity of the Sacred Mosque is great, don't initiate fighting there. "But if they fight you, then kill them" - if they initiate fighting, defend yourselves. "Such is recompense of disbelievers" - this is punishment for aggressors. Islam is religion of peace, but doesn't allow weakness. Fighting only to defend self, religion, and homeland.
+                </div>
+            </div>
+
+            <div class="reflection-point">
+                <h3>🕊️ إن انتهوا فإن الله غفور رحيم | If They Cease, Allah Is Forgiving</h3>
+                <div class="reflection-arabic">
+                    فإن انتهوا فإن الله غفور رحيم! إن توقفوا عن القتال والعدوان، فالله يغفر لهم ويرحمهم. باب التوبة مفتوح دائماً. الإسلام لا يطلب الانتقام، بل يطلب وقف العدوان. إذا انتهى العدو عن عدوانه، انتهى القتال فوراً. لا استمرار في القتال بعد انتهاء سببه. هذا هو العدل والرحمة في الإسلام. حتى في الحرب، باب المغفرة مفتوح. الله يحب التوبة ويقبل من يرجع إليه.
+                </div>
+                <div class="reflection-english">
+                    "And if they cease, then Allah is Forgiving and Merciful!" If they stop fighting and aggression, Allah forgives and has mercy on them. Door of repentance is always open. Islam doesn't seek revenge, but seeks stopping aggression. If enemy stops aggression, fighting stops immediately. No continuation of fighting after its cause ends. This is justice and mercy in Islam. Even in war, door of forgiveness is open. Allah loves repentance and accepts those who return to Him.
+                </div>
+            </div>
+
+            <div class="reflection-point">
+                <h3>🛡️ حتى لا تكون فتنة | Until There Is No More Fitnah</h3>
+                <div class="reflection-arabic">
+                    وقاتلوهم حتى لا تكون فتنة ويكون الدين لله! قاتلوهم حتى ينتهي الاضطهاد الديني وتكون حرية العبادة. فإن انتهوا فلا عدوان إلا على الظالمين - إذا توقفوا، لا عدوان إلا على الظالمين المستمرين في ظلمهم. الهدف من القتال ليس الاحتلال أو النهب، بل حماية حرية الدين. إذا تحققت حرية العبادة وانتهى الاضطهاد، وجب وقف القتال. الإسلام يحارب الظلم والاضطهاد، لا البشر. الهدف هو العدل والحرية الدينية، لا الانتقام.
+                </div>
+                <div class="reflection-english">
+                    "Fight them until there is no fitnah and worship is for Allah!" Fight them until religious persecution ends and there's freedom of worship. "If they cease, no aggression except against oppressors" - if they stop, no aggression except against continuing oppressors. Goal of fighting isn't occupation or plunder, but protecting religious freedom. If freedom of worship is achieved and persecution ends, fighting must stop. Islam fights injustice and persecution, not people. Goal is justice and religious freedom, not revenge.
+                </div>
+            </div>
+
+            <div class="reflection-point">
+                <h3>⚖️ المعاملة بالمثل | Reciprocity</h3>
+                <div class="reflection-arabic">
+                    الشهر الحرام بالشهر الحرام والحرمات قصاص! الأشهر الحرم لها حرمة، لكن إن اعتدى العدو فيها، جاز الرد بالمثل. فمن اعتدى عليكم فاعتدوا عليه بمثل ما اعتدى عليكم - المعاملة بالمثل، العدل. واتقوا الله واعلموا أن الله مع المتقين - اتقوا الله في ردكم، لا تتجاوزوا حد العدل. حتى في الرد على العدوان، يجب التقوى والعدل. الإسلام يسمح بالرد بالمثل، لكن يفضل العفو. المعاملة بالمثل حق، لكن العفو أفضل عند القدرة.
+                </div>
+                <div class="reflection-english">
+                    "Sacred month for sacred month, and violations have retribution!" Sacred months have sanctity, but if enemy transgresses in them, reciprocal response is allowed. "Whoever assaults you, assault him likewise" - reciprocity, justice. "Fear Allah and know Allah is with those who fear Him" - fear Allah in your response, don't exceed justice. Even in responding to aggression, piety and justice required. Islam allows reciprocal response, but prefers pardon. Reciprocity is a right, but pardon is better when able.
+                </div>
+            </div>
+
+            <div class="reflection-point">
+                <h3>💰 الإنفاق في سبيل الله | Spending in Allah's Way</h3>
+                <div class="reflection-arabic">
+                    وأنفقوا في سبيل الله ولا تلقوا بأيديكم إلى التهلكة! أنفقوا في سبيل الله - للجهاد والدعوة والخير. ولا تلقوا بأيديكم إلى التهلكة - لا تهلكوا أنفسكم بالبخل وترك الإنفاق، أو بالإسراف والتبذير. وأحسنوا إن الله يحب المحسنين - أحسنوا في كل شيء، فالله يحب المحسنين. الإنفاق في سبيل الله استثمار، والبخل تهلكة. التوازن مطلوب - لا بخل ولا إسراف. الإحسان في كل شيء - في الإنفاق، في القتال، في كل جوانب الحياة.
+                </div>
+                <div class="reflection-english">
+                    "Spend in Allah's way and don't throw yourselves into destruction!" Spend in Allah's way - for jihad, da'wah, and good. "Don't throw yourselves into destruction" - don't destroy yourselves with miserliness and not spending, or with extravagance and waste. "Do good; Allah loves doers of good" - do good in everything, Allah loves good-doers. Spending in Allah's way is investment, miserliness is destruction. Balance required - no miserliness or extravagance. Excellence in everything - in spending, in fighting, in all life aspects.
+                </div>
+            </div>
+
+            <div class="reflection-point">
+                <h3>🕋 أتموا الحج والعمرة | Complete Hajj and Umrah</h3>
+                <div class="reflection-arabic">
+                    وأتموا الحج والعمرة لله! أكملوا الحج والعمرة إذا بدأتموها. فإن أحصرتم فما استيسر من الهدي - إن منعتم من إتمامهما، فاذبحوا ما تيسر من الهدي. ولا تحلقوا رؤوسكم حتى يبلغ الهدي محله - لا تحلقوا حتى يُذبح الهدي. فمن كان منكم مريضاً أو به أذى من رأسه ففدية - إن كان مريضاً يحتاج للحلق، فعليه فدية. فمن تمتع بالعمرة إلى الحج فما استيسر من الهدي - من فعل العمرة ثم الحج (التمتع)، فعليه هدي. فمن لم يجد فصيام ثلاثة أيام في الحج وسبعة إذا رجعتم - من لم يجد الهدي، فصيام عشرة أيام. الإسلام دين اليسر - فيه رخص للمريض والعاجز والفقير.
+                </div>
+                <div class="reflection-english">
+                    "Complete Hajj and Umrah for Allah!" Complete Hajj and Umrah once you start them. "If prevented, then offer what's easy of sacrifice" - if prevented from completing, sacrifice what's easy. "Don't shave heads until sacrifice reaches its place" - don't shave until sacrifice is slaughtered. "Whoever is ill or has head ailment, ransom required" - if sick needing to shave, ransom due. "Whoever performs Umrah then Hajj (tamattu'), sacrifice required" - whoever does Umrah then Hajj, sacrifice due. "Whoever can't find, fast three days during Hajj and seven when returned" - whoever can't find sacrifice, fast ten days. Islam is religion of ease - has concessions for sick, unable, and poor.
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <div class="footer-text">
+                "وَأَنفِقُوا۟ فِى سَبِيلِ ٱللَّهِ وَلَا تُلْقُوا۟ بِأَيْدِيكُمْ إِلَى ٱلتَّهْلُكَةِ"
+            </div>
+            <div class="footer-text">
+                "And spend in the way of Allah and do not throw [yourselves] into destruction."
+            </div>
+            <div class="footer-text">
+                May this daily reflection bring us closer to Allah and increase our understanding of His words
+            </div>
+            <div class="footer-text">
+                🤲 آمين يا رب العالمين | Ameen Ya Rabb Al-Alameen 🤲
+            </div>
+        </div>
+
+        <div class="signature">
+            <div class="signature-header">Designed and Coded by</div>
+            <div class="signature-content">
+                <img src="https://balancedlifeharmony-spec.github.io/signature-/profile.jpg" alt="Emhemed Elahresh" class="signature-profile" onerror="this.style.display='none'">
+                <div class="signature-info">
+                    <div class="signature-name">Emhemed Elahresh</div>
+                    <div class="signature-company">Victory Hour Media</div>
+                    <div class="signature-description">
+                        Creating impactful digital experiences and media solutions. Every project is crafted with attention to detail and user experience in mind.
+                    </div>
+                    <div class="signature-buttons">
+                        <a href="mailto:contact@example.com" class="signature-btn">Email</a>
+                        <a href="https://balancedlifeharmony-spec.github.io/signature-/" target="_blank" class="signature-btn">Website</a>
+                    </div>
+                </div>
+            </div>
+            <div class="signature-copyright">© 2025 Emhemed Elahresh. All rights reserved.</div>
+        </div>
+    </div>
+</body>
+</html>
